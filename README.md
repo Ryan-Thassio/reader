@@ -1,6 +1,6 @@
 # Lupa Reader
 
-Leitor de PDF para Android com **ponteiro de mouse** (estilo touchpad) e **lupa que segue o ponteiro**.
+Leitor de PDF e EPUB para Android com **ponteiro de mouse** (estilo touchpad) e **lupa que segue o ponteiro**.
 
 ## Como usar
 - **Um dedo (modo Ponteiro):** arraste em qualquer lugar da tela para mover o ponteiro; a lupa acompanha. Empurrar o ponteiro contra a borda rola a página.
@@ -10,6 +10,7 @@ Leitor de PDF para Android com **ponteiro de mouse** (estilo touchpad) e **lupa 
 - **Barra inferior:** ◀ ▶ páginas, toque no número para ir a uma página, interruptor Ponteiro, interruptor Lupa e controle de zoom da lupa (1,5x a 5x).
 - **Menu ⋮:** tema (claro, escuro, sépia), estilo da lupa (flutuante ou faixa fixa), tamanho da lupa, sensibilidade do ponteiro, ajustar à largura.
 - Com o Ponteiro desligado, um dedo rola a página e deslizar na horizontal troca de página.
+- **EPUB:** o livro é paginado pelo app; use o menu para mudar o tamanho da fonte. Imagens e capas são exibidas; estilos CSS do livro são ignorados.
 - O app lembra o último PDF, a página de cada PDF e suas configurações.
 
 ## Compilar pelo GitHub

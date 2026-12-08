@@ -70,11 +70,6 @@ class ReaderView @JvmOverloads constructor(
         strokeWidth = dp(3f)
         color = 0xFF1E88E5.toInt()
     }
-    private val crossPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = dp(2f)
-        color = 0xFFE53935.toInt()
-    }
     private val arrowFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = Color.WHITE
@@ -278,9 +273,6 @@ class ReaderView @JvmOverloads constructor(
         canvas.restore()
 
         canvas.drawPath(clipPath, borderPaint)
-        val c = dp(8f)
-        canvas.drawLine(cx - c, cy, cx + c, cy, crossPaint)
-        canvas.drawLine(cx, cy - c, cx, cy + c, crossPaint)
     }
 
     private fun movePointer(dx: Float, dy: Float) {
