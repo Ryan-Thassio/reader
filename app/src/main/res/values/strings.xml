@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Lupa Reader</string>
+    <string name="hint">Toque em Abrir para escolher um PDF.\n\nPonteiro: arraste com um dedo para mover o ponteiro (como um touchpad) e a lupa acompanha.\n\nDois dedos: rolar e dar zoom na página.\n\nToque duplo: liga ou desliga a lupa.\n\nBotões de volume: trocar de página.</string>
+</resources>

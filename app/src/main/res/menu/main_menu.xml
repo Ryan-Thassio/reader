@@ -1,0 +1,9 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_open" android:title="Abrir" app:showAsAction="always" />
+    <item android:id="@+id/action_theme" android:title="Tema (claro, escuro, sépia)" app:showAsAction="never" />
+    <item android:id="@+id/action_style" android:title="Estilo da lupa" app:showAsAction="never" />
+    <item android:id="@+id/action_size" android:title="Tamanho da lupa" app:showAsAction="never" />
+    <item android:id="@+id/action_sens" android:title="Sensibilidade do ponteiro" app:showAsAction="never" />
+    <item android:id="@+id/action_fit" android:title="Ajustar à largura" app:showAsAction="never" />
+</menu>
