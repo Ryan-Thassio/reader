@@ -11,6 +11,11 @@ Leitor de PDF e EPUB para Android com **ponteiro de mouse** (estilo touchpad) e 
 - **Menu ⋮:** tema (claro, escuro, sépia), estilo da lupa (flutuante ou faixa fixa), tamanho da lupa, sensibilidade do ponteiro, ajustar à largura.
 - Com o Ponteiro desligado, um dedo rola a página e deslizar na horizontal troca de página.
 - **EPUB:** o livro é paginado pelo app; use o menu para mudar o tamanho da fonte. Imagens e capas são exibidas; estilos CSS do livro são ignorados.
+- **Tela inicial:** ao abrir o app aparecem os documentos recentes com capa (primeira página do PDF ou capa do EPUB, quando existir) e o progresso de leitura. Toque para continuar; mantenha pressionado para remover da lista. Voltar na leitura leva à tela inicial.
+- **Slider de páginas** na barra inferior para navegar rapidamente.
+- **Filtros de tela** (menu ⋮): luz quente (menos luz azul), escurecer, brilho manual e predefinições Noite, Papel e Desligar.
+- **Layout do EPUB** (menu ⋮): tamanho da fonte, espaçamento entre linhas e linhas por página (com número fixo, o espaçamento é calculado para preencher a página).
+- **Esconder barras** (menu ⋮): oculta a barra superior, a inferior e as barras do sistema para leitura em tela cheia. Um toque simples na tela traz tudo de volta.
 - O app lembra o último PDF, a página de cada PDF e suas configurações.
 
 ## Compilar pelo GitHub

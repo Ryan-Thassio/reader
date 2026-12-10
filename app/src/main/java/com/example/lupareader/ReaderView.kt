@@ -32,6 +32,7 @@ class ReaderView @JvmOverloads constructor(
 
     var onPageSwipe: ((Int) -> Unit)? = null
     var onLensToggled: ((Boolean) -> Unit)? = null
+    var onTap: (() -> Unit)? = null
 
     var pointerMode = true
         set(v) { field = v; invalidate() }
@@ -111,6 +112,11 @@ class ReaderView @JvmOverloads constructor(
         context,
         object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
+
+            override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+                onTap?.invoke()
+                return true
+            }
 
             override fun onDoubleTap(e: MotionEvent): Boolean {
                 lensEnabled = !lensEnabled

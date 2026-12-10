@@ -1,8 +1,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_open" android:title="Abrir" app:showAsAction="always" />
-    <item android:id="@+id/action_theme" android:title="Tema (claro, escuro, sépia)" app:showAsAction="never" />
-    <item android:id="@+id/action_font" android:title="Tamanho da fonte (EPUB)" app:showAsAction="never" />
+    <item android:id="@+id/action_home" android:title="Início (recentes)" app:showAsAction="never" />
+    <item android:id="@+id/action_bars" android:title="Esconder barras (toque na tela para mostrar)" app:showAsAction="never" />
+    <item android:id="@+id/action_theme" android:title="Tema da página" app:showAsAction="never" />
+    <item android:id="@+id/action_filters" android:title="Filtros de tela e brilho" app:showAsAction="never" />
+    <item android:id="@+id/action_epub" android:title="Layout do EPUB" app:showAsAction="never" />
     <item android:id="@+id/action_style" android:title="Estilo da lupa" app:showAsAction="never" />
     <item android:id="@+id/action_size" android:title="Tamanho da lupa" app:showAsAction="never" />
     <item android:id="@+id/action_sens" android:title="Sensibilidade do ponteiro" app:showAsAction="never" />

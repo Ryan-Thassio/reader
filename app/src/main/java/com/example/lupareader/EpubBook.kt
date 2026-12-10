@@ -53,6 +53,7 @@ class EpubBook(
     private val imageCache = object : LruCache<String, Bitmap>(3) {
         override fun sizeOf(key: String, value: Bitmap) = 1
     }
+    private var coverPath: String? = null
 
     val pageCount: Int get() = pages.size
 
@@ -118,6 +119,8 @@ class EpubBook(
         val opfDir = opfPath.substringBeforeLast('/', "")
 
         val manifest = HashMap<String, String>()
+        var coverId: String? = null
+        var coverHref: String? = null
         val spine = ArrayList<String>()
         val q = xml(opfText)
         var ev = q.eventType
@@ -128,6 +131,13 @@ class EpubBook(
                         val id = q.getAttributeValue(null, "id")
                         val href = q.getAttributeValue(null, "href")
                         if (id != null && href != null) manifest[id] = href
+                        val props = q.getAttributeValue(null, "properties")
+                        if (href != null && props != null && props.contains("cover-image")) coverHref = href
+                    }
+                    "meta" -> {
+                        if (q.getAttributeValue(null, "name") == "cover") {
+                            coverId = q.getAttributeValue(null, "content")
+                        }
                     }
                     "itemref" -> {
                         val ref = q.getAttributeValue(null, "idref")
@@ -136,6 +146,11 @@ class EpubBook(
                 }
             }
             ev = q.next()
+        }
+
+        val coverRef = coverHref ?: coverId?.let { manifest[it] }
+        if (coverRef != null) {
+            coverPath = resolve(opfDir, Uri.decode(coverRef.substringBefore('#')))
         }
 
         for (id in spine) {
@@ -209,7 +224,7 @@ class EpubBook(
 
     // ---------- Paginação e desenho ----------
 
-    fun paginate(fontSp: Float) {
+    fun paginate(fontSp: Float, spacing: Float, lines: Int) {
         layouts.clear()
         pages.clear()
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -218,9 +233,17 @@ class EpubBook(
             typeface = Typeface.SERIF
             textSize = fontSp * density * unit
         }
+        val fm = paint.fontMetrics
+        val base = (fm.descent - fm.ascent).coerceAtLeast(1f)
+        // Com número fixo de linhas, o espaçamento é calculado para preencher a página.
+        val mult = if (lines > 0) {
+            (contentH.toFloat() / (lines * base) * 0.99f).coerceIn(1f, 4f)
+        } else {
+            spacing
+        }
         for ((ci, t) in texts.withIndex()) {
             val layout = StaticLayout.Builder.obtain(t, 0, t.length, paint, contentW)
-                .setLineSpacing(0f, 1.3f)
+                .setLineSpacing(0f, mult)
                 .setIncludePad(false)
                 .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NORMAL)
                 .build()
@@ -235,6 +258,15 @@ class EpubBook(
                 line = end
             }
         }
+    }
+
+    /** Capa do livro (miniatura) ou null se o EPUB não declara uma capa. */
+    fun coverBitmap(width: Int): Bitmap? {
+        val path = coverPath ?: return null
+        val b = bitmap(path, width * 2) ?: return null
+        if (b.width <= 0) return null
+        val h = (width.toFloat() * b.height / b.width).toInt().coerceIn(1, 900)
+        return Bitmap.createScaledBitmap(b, width, h, true)
     }
 
     fun render(p: Int): Bitmap {
